@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Mini Bootstrap</title>
+    
+    <!-- PENTING: Pautan Bootstrap CSS (Versi 5.3) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" 
+          rel="stylesheet" 
+          xintegrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" 
+          crossorigin="anonymous">
+    
+    <!-- PENTING: Font asas Bootstrap -->
+    <style>
+        body {
+            background-color: #f8f9fa; /* Latar belakang kelabu muda Bootstrap */
+        }
+    </style>
+</head>
+<body class="p-3">
+
+    <!-- Container Utama: Menetapkan lebar maksimum dan centering -->
+    <div class="container my-5">
+        <div class="card shadow-lg p-4 p-md-5 rounded-4 border-0">
+            <h1 class="text-center mb-4 text-primary fw-bold">KALKULATOR MINI<br>STIWK2114: Kuiz 1</br><br>AHMAD SAIFUL AZRIN BIN AHMAD SHUKRI (295975)</br></h1>
+            <p class="text-center text-muted mb-5">Sila masukkan dua nombor di bawah untuk menjalankan operasi.</p>
+
+            <!-- KOTAK INPUT NOMBOR -->
+            <div class="row g-3 mb-5">
+                <div class="col-12">
+                    <!-- Input Pertama -->
+                    <div class="form-floating">
+                        <input type="number" class="form-control rounded-3" id="input1" placeholder="Nombor Pertama" value="10">
+                        <label for="input1">Nombor Pertama</label>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <!-- Input Kedua -->
+                    <div class="form-floating">
+                        <input type="number" class="form-control rounded-3" id="input2" placeholder="Nombor Kedua" value="5">
+                        <label for="input2">Nombor Kedua</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GRID OPERASI & JAWAPAN (4 FRAMES) -->
+            <!-- Gunakan grid 2x2 pada skrin besar (md) dan 1x4 pada skrin kecil -->
+            <div class="row g-4">
+
+                <!-- FRAME 1: TAMBAH (+) -->
+                <div class="col-12 col-md-6">
+                    <div id="frame_tambah" class="card h-100 bg-light border-primary border-3">
+                        <div class="card-body text-center">
+                            <button onclick="calculate('tambah')"
+                                    class="btn btn-primary btn-lg w-100 mb-3 fw-bold shadow-sm">
+                                Tambah (+)
+                            </button>
+                            <div class="p-3 bg-white border border-primary rounded-3">
+                                <h3 class="card-title fs-6 text-muted">Jawapan Tambah:</h3>
+                                <div id="result_tambah" class="fs-1 fw-bolder text-primary">0</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FRAME 2: TOLAK (-) -->
+                <div class="col-12 col-md-6">
+                    <div id="frame_tolak" class="card h-100 bg-light border-danger border-3">
+                        <div class="card-body text-center">
+                            <button onclick="calculate('tolak')"
+                                    class="btn btn-danger btn-lg w-100 mb-3 fw-bold shadow-sm">
+                                Tolak (-)
+                            </button>
+                            <div class="p-3 bg-white border border-danger rounded-3">
+                                <h3 class="card-title fs-6 text-muted">Jawapan Tolak:</h3>
+                                <div id="result_tolak" class="fs-1 fw-bolder text-danger">0</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FRAME 3: DARAB (*) -->
+                <div class="col-12 col-md-6">
+                    <div id="frame_darab" class="card h-100 bg-light border-success border-3">
+                        <div class="card-body text-center">
+                            <button onclick="calculate('darab')"
+                                    class="btn btn-success btn-lg w-100 mb-3 fw-bold shadow-sm">
+                                Darab (×)
+                            </button>
+                            <div class="p-3 bg-white border border-success rounded-3">
+                                <h3 class="card-title fs-6 text-muted">Jawapan Darab:</h3>
+                                <div id="result_darab" class="fs-1 fw-bolder text-success">0</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FRAME 4: BAHAGI (/) -->
+                <div class="col-12 col-md-6">
+                    <div id="frame_bahagi" class="card h-100 bg-light border-warning border-3">
+                        <div class="card-body text-center">
+                            <button onclick="calculate('bahagi')"
+                                    class="btn btn-warning btn-lg w-100 mb-3 fw-bold shadow-sm">
+                                Bahagi (÷)
+                            </button>
+                            <div class="p-3 bg-white border border-warning rounded-3">
+                                <h3 class="card-title fs-6 text-muted">Jawapan Bahagi:</h3>
+                                <div id="result_bahagi" class="fs-1 fw-bolder text-warning">0</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div> <!-- Tutup Grid Operasi -->
+        </div> <!-- Tutup Card Utama -->
+    </div> <!-- Tutup Container -->
+
+    <!-- PENTING: Pautan Bootstrap JavaScript Bundle (Termasuk Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" 
+            xintegrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" 
+            crossorigin="anonymous">
+    </script>
+    
+    <!-- LOGIK JAVASCRIPT -->
+    <script>
+        /**
+         * Fungsi utama untuk membaca input dan melakukan operasi.
+         * @param {string} operation - Jenis operasi ('tambah', 'tolak', 'darab', 'bahagi').
+         */
+        function calculate(operation) {
+            // Dapatkan elemen input nombor
+            const input1El = document.getElementById('input1');
+            const input2El = document.getElementById('input2');
+
+            // Tukar nilai input kepada nombor (float)
+            const num1 = parseFloat(input1El.value);
+            const num2 = parseFloat(input2El.value);
+
+            let result = 0;
+            let resultElId = `result_${operation}`;
+            let resultEl = document.getElementById(resultElId);
+            
+            // Tentukan kelas warna asal (Bootstrap colors)
+            const colorClass = 
+                operation === 'tambah' ? 'text-primary' : 
+                operation === 'tolak' ? 'text-danger' : 
+                operation === 'darab' ? 'text-success' : 
+                'text-warning';
+
+            // Bersihkan kelas ralat (jika ada)
+            resultEl.classList.remove('text-danger');
+            resultEl.classList.add(colorClass);
+
+            // Semak jika input tidak sah
+            if (isNaN(num1) || isNaN(num2)) {
+                resultEl.textContent = 'Ralat Input';
+                resultEl.classList.remove(colorClass);
+                resultEl.classList.add('text-danger');
+                return;
+            }
+
+            // Tentukan operasi matematik
+            switch (operation) {
+                case 'tambah':
+                    result = num1 + num2;
+                    break;
+                case 'tolak':
+                    result = num1 - num2;
+                    break;
+                case 'darab':
+                    result = num1 * num2;
+                    break;
+                case 'bahagi':
+                    // Kawalan untuk pembahagian dengan sifar
+                    if (num2 === 0) {
+                        result = 'Tidak Ditakrifkan';
+                        break;
+                    }
+                    result = num1 / num2;
+                    break;
+                default:
+                    return; // Tamatkan jika operasi tidak dikenali
+            }
+
+            // Paparkan jawapan
+            if (typeof result === 'number') {
+                // Hadkan kepada 3 tempat perpuluhan jika ada
+                resultEl.textContent = Number.isInteger(result) ? result : result.toFixed(3);
+            } else {
+                // Paparkan teks "Tidak Ditakrifkan" untuk pembahagian sifar
+                resultEl.textContent = result;
+                resultEl.classList.remove(colorClass);
+                resultEl.classList.add('text-danger');
+            }
+        }
+        
+        // Fungsi untuk mengira semua operasi apabila halaman dimuatkan
+        window.onload = function() {
+            calculate('tambah');
+            calculate('tolak');
+            calculate('darab');
+            calculate('bahagi');
+        };
+        
+    </script>
+
+</body>
+</html>
